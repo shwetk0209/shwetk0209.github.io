@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0c1015">
   <meta name="description" content="Shwet Kinge — exploring ideas, building projects, and learning by making.">
   <title>Shwet Kinge</title>
-  <link rel="icon" type="image/png" href="assets/chip-logo.png?v=15">
+  <link rel="icon" type="image/webp" href="assets/s-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700&family=Redaction+20&family=Kripa&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
@@ -179,15 +179,60 @@ body{background:transparent;isolation:isolate}
 .project-card-tags li{font-size:10px;padding:7px 9px;}
 @media(max-width:520px){.project-card{width:min(100%,385px)}.project-card-cover{height:auto;aspect-ratio:517/702;}.project-card-body{padding:18px;}}
 
+
+.project-list{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px}
+.project-list .project-card:first-child{grid-row:span 3}
+.project-list .repo .project-card-body{display:block;padding:22px}.repo .project-card-tags{clear:both}
+.repo svg{float:right;margin:0 0 10px 12px;color:var(--accent)}
+@media(max-width:760px){.project-list{grid-template-columns:1fr}.project-list .project-card:first-child{grid-row:auto}.project-list .project-card-cover{max-height:360px}}
+.project-list .project-card{display:flex;flex-direction:column;width:100%;margin:0}
+.project-card-body{display:flex;flex-direction:column;flex:1}
+.project-list .project-card-open{margin-top:auto;padding-top:18px}
+.brand img{border-radius:22%}
+
+.hero-left .portrait{position:relative}
+.hero-left .portrait .alternate{position:absolute;inset:0;object-position:50% 66%;opacity:0;transition:opacity .8s}
+.hero-left .portrait.show-alt .alternate{opacity:1}
+
+@media(prefers-reduced-motion:reduce){.hero-left .portrait .alternate{transition:none}}
+
+.header .brand{align-items:center;gap:10px}
+.header .brand img{display:block;flex:none}
+.header .brand-name{display:inline-grid;align-items:center;min-width:0;white-space:nowrap;font:700 clamp(17px,1.65vw,22px)/1.15 Georgia,serif;letter-spacing:-.035em;color:#f6f0e6}
+.header .brand-name .name-en{font:inherit}
+.header .brand-name .name-mr{font-weight:700;letter-spacing:0}
+:root[data-theme="light"] .header .brand-name{color:#241d19}
+
+.hero-left .hero-copy{margin-top:clamp(26px,4vh,44px)}
+.hero-copy .hero-title{font-size:clamp(48px,5.2vw,78px);line-height:1.02;margin:0 0 24px;color:#f6f0e6;text-align:left}
+.greeting-trigger{align-items:center}
+.greeting-en{font-family:'DM Sans',Arial,sans-serif;font-weight:600;letter-spacing:-.075em;margin-left:-.055em}
+.greeting-trigger em{display:block;color:#f19876}
+.greeting-en em{font:italic 400 1.12em/1 'DM Serif Display',Georgia,serif;letter-spacing:-.055em;margin-left:.025em}
+.greeting-mr{font-size:.74em;line-height:1.45;font-weight:600}
+.greeting-mr em{font-style:normal;font-size:1.14em}
+.hero-left .hero-copy p{color:#b6bec6}
+:root[data-theme="light"] .hero-copy .hero-title{color:#221e1b}
+:root[data-theme="light"] .greeting-trigger em{color:#a34021}
+:root[data-theme="light"] .hero-left .hero-copy p{color:#424951}
+@media(max-width:780px){.hero-copy .hero-title{font-size:clamp(44px,12vw,64px)}}
 </style>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
   
-</head>
+  
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=DM+Sans:wght@600&amp;family=DM+Serif+Display:ital@1&amp;display=swap"><style>
+
+.scope{width:min(100%,510px);margin:auto}
+.scope svg{display:block;width:100%;background:radial-gradient(ellipse,#ff734511,transparent 69%)}
+.scope div{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.scope button{background:transparent;border:1px solid #525259;border-radius:30px;padding:0 17px;min-height:44px;color:#e8dfd6;cursor:pointer;font:14px monospace}
+.scope button:hover{border-color:#ffac89}
+.scope button[aria-pressed=true]{background:#f39b77;border-color:#f39b77;color:#1a1410}
+</style></head>
 <body><canvas id="electric-background" aria-hidden="true"></canvas>
   <a class="skip-link" href="#home">Skip to content</a>
   <header class="header">
     <a class="brand" href="#home" aria-label="Shwet Kinge, home">
-      <img src="assets/chip-logo.png?v=15" alt="" width="36" height="36">
+      <img src="assets/s-logo.webp" alt="" width="36" height="36">
       <span class="name-swap brand-name" tabindex="0" aria-label="Shwet Kinge (श्वेत किनगे)">
         <span class="name-en">Shwet Kinge</span><span class="name-mr" aria-hidden="true" lang="mr">श्वेत किनगे</span>
       </span>
@@ -200,26 +245,23 @@ body{background:transparent;isolation:isolate}
   <main>
     <section id="home" class="hero container">
       <div class="hero-left">
-        <figure class="portrait"><img src="assets/profile.webp?v=13" alt="Portrait of Shwet Kinge" width="900" height="1600" fetchpriority="high"></figure>
+        <figure class="portrait"><img src="assets/profile.webp?v=13" alt="Portrait of Shwet Kinge" width="900" height="1600" fetchpriority="high"><img class="alternate" src="assets/profile-alt.webp" alt="" aria-hidden="true"></figure>
         <div class="hero-copy">
-          <h1 class="hero-title"><span class="greeting-trigger" tabindex="0" aria-label="Hello!!, I'm Shwet. Hover or focus for Marathi greeting and childhood photo"><span class="greeting-en" lang="en">Hello!!, I'm Shwet</span><span class="greeting-mr" aria-hidden="true" lang="mr">नमस्कार मी श्वेत</span></span></h1>
+          <h1 class="hero-title"><span class="greeting-trigger" tabindex="0" aria-label="Hey, I’m Shwet. Hover or focus for Marathi greeting and childhood photo"><span class="greeting-en" lang="en">Hey, I’m <em>Shwet.</em></span><span class="greeting-mr" aria-hidden="true" lang="mr">नमस्कार, मी <em>श्वेत.</em></span></span></h1>
           <figure class="childhood-popup" aria-hidden="true"><img src="assets/childhood.webp?v=13" alt="Childhood photograph of Shwet" width="116" height="148" loading="eager"></figure>
           <p>I am 19 and living in Mumbai. I like understanding how things work, making those with my hands, and exploring ideas that turn curiosity into something real.</p>
-          <p>Currently questing with Embedded Systems, Electronics, PCB designing and much more into circuits.</p>
+          <p>Currently questing with Embedded Systems, Electronics, PCB designing, RF circuits and much more into electronics.</p>
         </div>
       </div>
       <div class="hero-visual">
-        <div class="model-area" aria-label="Rotatable Micromouse 3D project preview">
-          <model-viewer id="assembly" interpolation-decay="80" src="assets/assembly-colored.glb?v=13" alt="Color 3D model of the Micromouse robot; drag to rotate" camera-controls disable-zoom disable-pan touch-action="pan-y" auto-rotate rotation-per-second="8deg" interaction-prompt="none" shadow-intensity="0.12" exposure="0.64" environment-image="neutral" camera-orbit="35deg 70deg auto" loading="eager" reveal="auto">
-            <div slot="poster" class="model-placeholder">Loading 3D model…</div>
-          </model-viewer>
-          <span class="model-hint">DRAG TO ROTATE</span>
-        </div>
+        <section class="scope" aria-label="Interactive signal patterns"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none" role="img" aria-label="Animated infinity curve"><path d="M482.0 250.0L493.0 250.0" stroke="#cfad94"/><path d="M488.7 262.5L492.7 262.7" stroke="#525560"/><path d="M487.7 275.0L491.7 275.4" stroke="#525560"/><path d="M486.1 287.4L490.0 288.0" stroke="#525560"/><path d="M483.8 299.7L487.7 300.5" stroke="#525560"/><path d="M480.9 311.9L484.7 312.9" stroke="#525560"/><path d="M477.3 323.9L481.1 325.1" stroke="#525560"/><path d="M473.1 335.6L476.9 337.1" stroke="#525560"/><path d="M468.3 347.2L472.0 348.8" stroke="#525560"/><path d="M463.0 358.5L466.5 360.3" stroke="#525560"/><path d="M450.9 366.0L460.4 371.5" stroke="#cfad94"/><path d="M450.4 380.2L453.8 382.3" stroke="#525560"/><path d="M443.4 390.5L446.6 392.8" stroke="#525560"/><path d="M435.7 400.4L438.8 402.9" stroke="#525560"/><path d="M427.6 409.9L430.6 412.6" stroke="#525560"/><path d="M419.0 419.0L421.8 421.8" stroke="#525560"/><path d="M409.9 427.6L412.6 430.6" stroke="#525560"/><path d="M400.4 435.7L402.9 438.8" stroke="#525560"/><path d="M390.5 443.4L392.8 446.6" stroke="#525560"/><path d="M380.2 450.4L382.3 453.8" stroke="#525560"/><path d="M366.0 450.9L371.5 460.4" stroke="#cfad94"/><path d="M358.5 463.0L360.3 466.5" stroke="#525560"/><path d="M347.2 468.3L348.8 472.0" stroke="#525560"/><path d="M335.6 473.1L337.1 476.9" stroke="#525560"/><path d="M323.9 477.3L325.1 481.1" stroke="#525560"/><path d="M311.9 480.9L312.9 484.7" stroke="#525560"/><path d="M299.7 483.8L300.5 487.7" stroke="#525560"/><path d="M287.4 486.1L288.0 490.0" stroke="#525560"/><path d="M275.0 487.7L275.4 491.7" stroke="#525560"/><path d="M262.5 488.7L262.7 492.7" stroke="#525560"/><path d="M250.0 482.0L250.0 493.0" stroke="#cfad94"/><path d="M237.5 488.7L237.3 492.7" stroke="#525560"/><path d="M225.0 487.7L224.6 491.7" stroke="#525560"/><path d="M212.6 486.1L212.0 490.0" stroke="#525560"/><path d="M200.3 483.8L199.5 487.7" stroke="#525560"/><path d="M188.1 480.9L187.1 484.7" stroke="#525560"/><path d="M176.1 477.3L174.9 481.1" stroke="#525560"/><path d="M164.4 473.1L162.9 476.9" stroke="#525560"/><path d="M152.8 468.3L151.2 472.0" stroke="#525560"/><path d="M141.5 463.0L139.7 466.5" stroke="#525560"/><path d="M134.0 450.9L128.5 460.4" stroke="#cfad94"/><path d="M119.8 450.4L117.7 453.8" stroke="#525560"/><path d="M109.5 443.4L107.2 446.6" stroke="#525560"/><path d="M99.6 435.7L97.1 438.8" stroke="#525560"/><path d="M90.1 427.6L87.4 430.6" stroke="#525560"/><path d="M81.0 419.0L78.2 421.8" stroke="#525560"/><path d="M72.4 409.9L69.4 412.6" stroke="#525560"/><path d="M64.3 400.4L61.2 402.9" stroke="#525560"/><path d="M56.6 390.5L53.4 392.8" stroke="#525560"/><path d="M49.6 380.2L46.2 382.3" stroke="#525560"/><path d="M49.1 366.0L39.6 371.5" stroke="#cfad94"/><path d="M37.0 358.5L33.5 360.3" stroke="#525560"/><path d="M31.7 347.2L28.0 348.8" stroke="#525560"/><path d="M26.9 335.6L23.1 337.1" stroke="#525560"/><path d="M22.7 323.9L18.9 325.1" stroke="#525560"/><path d="M19.1 311.9L15.3 312.9" stroke="#525560"/><path d="M16.2 299.7L12.3 300.5" stroke="#525560"/><path d="M13.9 287.4L10.0 288.0" stroke="#525560"/><path d="M12.3 275.0L8.3 275.4" stroke="#525560"/><path d="M11.3 262.5L7.3 262.7" stroke="#525560"/><path d="M18.0 250.0L7.0 250.0" stroke="#cfad94"/><path d="M11.3 237.5L7.3 237.3" stroke="#525560"/><path d="M12.3 225.0L8.3 224.6" stroke="#525560"/><path d="M13.9 212.6L10.0 212.0" stroke="#525560"/><path d="M16.2 200.3L12.3 199.5" stroke="#525560"/><path d="M19.1 188.1L15.3 187.1" stroke="#525560"/><path d="M22.7 176.1L18.9 174.9" stroke="#525560"/><path d="M26.9 164.4L23.1 162.9" stroke="#525560"/><path d="M31.7 152.8L28.0 151.2" stroke="#525560"/><path d="M37.0 141.5L33.5 139.7" stroke="#525560"/><path d="M49.1 134.0L39.6 128.5" stroke="#cfad94"/><path d="M49.6 119.8L46.2 117.7" stroke="#525560"/><path d="M56.6 109.5L53.4 107.2" stroke="#525560"/><path d="M64.3 99.6L61.2 97.1" stroke="#525560"/><path d="M72.4 90.1L69.4 87.4" stroke="#525560"/><path d="M81.0 81.0L78.2 78.2" stroke="#525560"/><path d="M90.1 72.4L87.4 69.4" stroke="#525560"/><path d="M99.6 64.3L97.1 61.2" stroke="#525560"/><path d="M109.5 56.6L107.2 53.4" stroke="#525560"/><path d="M119.8 49.6L117.7 46.2" stroke="#525560"/><path d="M134.0 49.1L128.5 39.6" stroke="#cfad94"/><path d="M141.5 37.0L139.7 33.5" stroke="#525560"/><path d="M152.8 31.7L151.2 28.0" stroke="#525560"/><path d="M164.4 26.9L162.9 23.1" stroke="#525560"/><path d="M176.1 22.7L174.9 18.9" stroke="#525560"/><path d="M188.1 19.1L187.1 15.3" stroke="#525560"/><path d="M200.3 16.2L199.5 12.3" stroke="#525560"/><path d="M212.6 13.9L212.0 10.0" stroke="#525560"/><path d="M225.0 12.3L224.6 8.3" stroke="#525560"/><path d="M237.5 11.3L237.3 7.3" stroke="#525560"/><path d="M250.0 18.0L250.0 7.0" stroke="#cfad94"/><path d="M262.5 11.3L262.7 7.3" stroke="#525560"/><path d="M275.0 12.3L275.4 8.3" stroke="#525560"/><path d="M287.4 13.9L288.0 10.0" stroke="#525560"/><path d="M299.7 16.2L300.5 12.3" stroke="#525560"/><path d="M311.9 19.1L312.9 15.3" stroke="#525560"/><path d="M323.9 22.7L325.1 18.9" stroke="#525560"/><path d="M335.6 26.9L337.1 23.1" stroke="#525560"/><path d="M347.2 31.7L348.8 28.0" stroke="#525560"/><path d="M358.5 37.0L360.3 33.5" stroke="#525560"/><path d="M366.0 49.1L371.5 39.6" stroke="#cfad94"/><path d="M380.2 49.6L382.3 46.2" stroke="#525560"/><path d="M390.5 56.6L392.8 53.4" stroke="#525560"/><path d="M400.4 64.3L402.9 61.2" stroke="#525560"/><path d="M409.9 72.4L412.6 69.4" stroke="#525560"/><path d="M419.0 81.0L421.8 78.2" stroke="#525560"/><path d="M427.6 90.1L430.6 87.4" stroke="#525560"/><path d="M435.7 99.6L438.8 97.1" stroke="#525560"/><path d="M443.4 109.5L446.6 107.2" stroke="#525560"/><path d="M450.4 119.8L453.8 117.7" stroke="#525560"/><path d="M450.9 134.0L460.4 128.5" stroke="#cfad94"/><path d="M463.0 141.5L466.5 139.7" stroke="#525560"/><path d="M468.3 152.8L472.0 151.2" stroke="#525560"/><path d="M473.1 164.4L476.9 162.9" stroke="#525560"/><path d="M477.3 176.1L481.1 174.9" stroke="#525560"/><path d="M480.9 188.1L484.7 187.1" stroke="#525560"/><path d="M483.8 200.3L487.7 199.5" stroke="#525560"/><path d="M486.1 212.6L490.0 212.0" stroke="#525560"/><path d="M487.7 225.0L491.7 224.6" stroke="#525560"/><path d="M488.7 237.5L492.7 237.3" stroke="#525560"/><path d="M240 250h20m-10 -10v20" stroke="#ada193"/><g></g></svg>
+</section>
       </div>
       <p class="hero-motto">learn . create . explore</p>
     </section>
     <section id="projects" class="section container projects">
-      <div class="section-heading"><span class="eyebrow">01 / PROJECTS</span><h2>Projects</h2></div>
+      <div class="section-heading"><h2>Projects</h2></div>
+      <div class="project-list">
       <a class="project-card" href="micromouse.html" aria-label="Explore Micromouse project details">
         <img class="project-card-cover" src="assets/micromouse-photo.webp?v=13" alt="Micromouse robot PCB with two wheels" width="1400" height="1400" loading="lazy">
         <div class="project-card-body">
@@ -230,24 +272,94 @@ body{background:transparent;isolation:isolate}
           <p class="project-card-open">View project details ↗</p>
         </div>
       </a>
+      <a class="project-card repo" href="https://github.com/harshthorat-cpu/Hardware_Hackathon4.0_Twin-Tap" target="_blank" rel="noopener noreferrer">
+        <div class="project-card-body">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <p class="project-card-category">Automation / PCB Testing</p>
+          <h3 class="project-card-heading">Twin Tap</h3>
+          <p class="project-card-description">A dual-probe tester that moves across a circuit board to check continuity and find shorts.</p>
+          <ul class="project-card-tags"><li>ESP32-S3</li><li>UART</li><li>Motion Control</li></ul>
+          <p class="project-card-open">View on GitHub ↗</p>
+        </div>
+      </a>
+      <a class="project-card repo" href="https://github.com/spr4bhu/micro-manipulator" target="_blank" rel="noopener noreferrer">
+        <div class="project-card-body">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <p class="project-card-category">Robotics / Precision Motion</p>
+          <h3 class="project-card-heading">Micro Manipulator</h3>
+          <p class="project-card-description">Three stepper motors move a small stage along the X, Y and Z axes, with magnetic encoders tracking each motor.</p>
+          <ul class="project-card-tags"><li>ESP32-S3</li><li>AS5600</li><li>Closed-loop control</li></ul>
+          <p class="project-card-open">View on GitHub ↗</p>
+        </div>
+      </a>
+      <a class="project-card repo" href="https://github.com/shwetk0209/E-Flesh-PCB" target="_blank" rel="noopener noreferrer">
+        <div class="project-card-body">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <p class="project-card-category">Robotics / Tactile Sensing</p>
+          <h3 class="project-card-heading">E-Flesh PCB</h3>
+          <p class="project-card-description">A PCB for a robotic touch sensor. An MLX90395 magnetometer measures changes in the magnetic field as the 3D-printed structure flexes.</p>
+          <ul class="project-card-tags"><li>MLX90395</li><li>PCB Design</li><li>3D Printing</li></ul>
+          <p class="project-card-open">View on GitHub ↗</p>
+        </div>
+      </a>
+      </div>
     </section>
     <section id="contact" class="section container contact">
       <div class="section-heading"><span class="eyebrow">02 / CONTACT</span><h2>Contact</h2></div>
-      <div class="contact-links"><a href="https://github.com/shwetk0209" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>github.com/shwetk0209 ↗</span></a><a href="mailto:shwetkinge07@gmail.com"><span>Email</span><span>shwetkinge07@gmail.com ↗</span></a><a href="https://www.linkedin.com/in/shwet-kinge-6a0a86419" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>shwet-kinge ↗</span></a></div>
+      <div class="contact-links"><a href="https://github.com/shwetk0209" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>github.com/shwetk0209 ↗</span></a><a href="mailto:shwetkinge07@gmail.com"><span>Email</span><span>shwetkinge07@gmail.com ↗</span></a><a href="https://www.linkedin.com/in/shwet-kinge-6a0a86419" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>shwet-kinge ↗</span></a><a href="https://x.com/shwet_k0209" target="_blank" rel="noopener noreferrer"><span>X</span><span>@shwet_k0209 ↗</span></a></div>
     </section>
   </main>
-  <footer class="footer container"><span>© <span id="year"></span> Shwet Kinge</span><a href="#home">Back to top ↑</a></footer>
+  <footer class="footer container"><span>© Shwet Kinge</span><a href="#home">Back to top ↑</a></footer>
 <script>
 document.documentElement.dataset.theme='dark';
-document.querySelector('#year').textContent=new Date().getFullYear();
+
 const greeting=document.querySelector('.greeting-trigger');
 const childhood=document.querySelector('.childhood-popup');
 if(greeting&&childhood){
   greeting.addEventListener('focus',()=>childhood.classList.add('popup-open'));
   greeting.addEventListener('blur',()=>childhood.classList.remove('popup-open'));
 }
-const viewer=document.querySelector('#assembly');
-viewer?.addEventListener('error',()=>{const hint=document.querySelector('.model-hint');if(hint)hint.textContent='Unable to load model. Please check your internet connection and local server.'});
 </script>
-<script defer src="assets/electric-background.js?v=13"></script></body>
-</html>
+<script defer src="assets/electric-background.js?v=13"></script><script>
+(()=>{
+ const frame=document.querySelector('.portrait');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   setInterval(()=>frame.classList.toggle('show-alt'),5000);
+ }
+})();
+</script><script>(()=>{
+ const root=document.querySelector('.scope'), svg=root.querySelector('svg');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+
+ const tau=2*Math.PI;
+ let time=.24,last=0,offset=0,target=0,visible=true;
+ const coord=n=>n.toFixed(1);
+ function point(t,phase){
+  const [x,y]=[181*Math.sin(t),109*Math.sin(2*t+.62*Math.sin(phase))];return [250+x,250+y];
+ }
+ function draw(){
+  let lines='';
+  for(let k=0;k<32;k++){
+   const f=k/31,phase=time+offset+f*1.38;
+   let path='';
+   for(let i=0;i<151;i++){
+    const [x,y]=point(tau*i/150,phase);
+    path+=(i?'L':'M')+coord(x)+' '+coord(y);
+   }
+   lines+='<path d="'+path+'Z" stroke="'+(k>27?'#ffe7c4':'#ff9169')+'" opacity="'+(.25+.55*f)+'" stroke-width="'+(k===31?1.7:.85)+'"/>';
+  }
+  const [x,y]=point(time*.8+.4,time+offset+1.38);
+  svg.querySelector('g').innerHTML=lines+'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#ff9055" opacity=".19"/><circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#fff6da"/>';
+ }
+ svg.onpointermove=e=>{if(!motion.matches){const box=svg.getBoundingClientRect();target=((e.clientX-box.left)/box.width-.5)*1.6}};
+ svg.onpointerleave=()=>target=0;
+ function tick(now){
+  if(visible&&!motion.matches&&now-last>65){
+   time+=Math.min(80,now-last)*.00022;last=now;offset+=(target-offset)*.09;draw();
+  }
+  requestAnimationFrame(tick);
+ }
+ new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(root);
+ draw();requestAnimationFrame(tick);
+})();
+</script></body></html>

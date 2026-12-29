@@ -1,0 +1,16 @@
+.signature{width:min(100%,510px);margin:auto;min-width:0}
+.sk-stage{padding:10% 6%;perspective:1050px}
+.sk-board{position:relative;transform:rotateX(var(--pitch,15deg)) rotateY(var(--yaw,-14deg)) rotateZ(-7deg);transition:transform .28s ease-out;transform-style:preserve-3d}
+.sk-board svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px #715139) drop-shadow(0 5px #101314) drop-shadow(0 22px 23px #0009)}
+.sk-board button{position:absolute;transform:translate(-50%,-50%) translateZ(3px);background:transparent;border:1px solid transparent;cursor:pointer;min-width:44px;min-height:44px;border-radius:8px}
+.sk-board button:after{content:"";position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:#ffac82;box-shadow:0 0 0 3px #202125,0 0 0 4px #ffab83,0 0 14px #fc8e56}
+.sk-board button:is(:hover,:focus-visible,[aria-pressed=true]){border-color:#ffad80;background:#ff96611a;box-shadow:0 0 18px #ff97642a}
+.sk-info{min-height:134px;margin:0 5%;border-top:1px solid #706357;padding:16px 0;font:14px/1.55 system-ui,sans-serif;color:#c0c6cd}
+.sk-info strong{font:600 19px 'DM Sans',sans-serif;color:#faf1e5}
+.sk-info p{margin:6px 0}
+.sk-info a{color:#ffa47a;font-weight:600}
+.sk-info a:hover{text-decoration:underline}
+.signal{filter:drop-shadow(0 0 6px currentColor);animation:sk-blink 3.4s infinite}
+@keyframes sk-blink{0%,38%,60%,100%{opacity:1}48%,54%{opacity:.24}}
+@media(max-width:780px){.signature{max-width:420px}.sk-board{transform:rotateX(8deg) rotateZ(-4deg)}}
+@media(prefers-reduced-motion:reduce){.sk-board{transition:none;transform:none}.signal{animation:none}}
